@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::content})">
+
+<div th:fragment="content">
+
+    <div class="card p-5">
+
+        <h2 th:text="${usuarioId != null ? 'Editar Usuario' : 'Crear Usuario'}"></h2>
+        <hr>
+
+        <form th:action="${usuarioId != null ? '/usuarios-web/actualizar/' + usuarioId : '/usuarios-web/guardar'}"
+              th:object="${usuario}" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input type="text" th:field="*{nombre}" class="form-control" placeholder="Nombre completo" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Correo</label>
+                <input type="email" th:field="*{email}" class="form-control" placeholder="correo@ejemplo.com" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Edad</label>
+                <input type="number" th:field="*{edad}" class="form-control" min="1" max="120" required>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a href="/usuarios-web" class="btn btn-secondary">Cancelar</a>
+
+                <button type="submit" class="btn btn-success"
+                        th:text="${usuarioId != null ? 'Actualizar' : 'Guardar'}">
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+</html>
